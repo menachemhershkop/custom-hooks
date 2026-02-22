@@ -7,6 +7,11 @@ import useTextarea from './hooks/useTextarea';
 import useLocalStorageState from './hooks/useLocalStorageState';
 import useSessionStorageState from './hooks/useSessionStorageState';
 import usePrevios from './hooks/usePrevios';
+import useDebouncedValue from './hooks/useDebouncedValue';
+import useThrottleValue from './hooks/useThrottleValue';
+import useInterval from './hooks/useInterval';
+import useTimeout from './hooks/useTimeout';
+import useDocumentTitle from './hooks/useDocumentTitle';
 
 function App() {
   const {val, toggle, setTrue, setFalse} =useToggle(true);
@@ -17,6 +22,13 @@ function App() {
   const { local, setValueLocal, remove } = useLocalStorageState('test','abcde')
   const { Slocal, setValueLocalS, removeS } = useSessionStorageState('session', 123)
   const {priv, setPrive} = usePrevios(123)
+  const {deb, back} = useDebouncedValue('abc', 1000)
+  const {thorll, throttle} = useThrottleValue('abc', 1500)
+  const {inter, start, stop, isRunning} = useInterval(()=>{console.log(123);
+  }, 1000, false)
+  const { run, cancel, isScheduled}  = useTimeout(()=>{console.log('abc');
+  }, 1000, false);
+  const {title} =useDocumentTitle()
   return (
     <>
       <section>
@@ -65,6 +77,33 @@ function App() {
         <h1>currect Value:</h1>
         <input type="text" onChange={e=>{setPrive(e.target.value)}}/>
         <h1>Privies Value:{priv}</h1>
+      </section>
+      <hr />
+      <section>
+        <h1>{deb}</h1>
+        <input type='text' onChange={(e)=>back(e.target.value)}/>
+      </section>
+      <hr />
+      <section>
+      <h1>{thorll}</h1>
+       <input type='text' onChange={(e)=>throttle(e.target.value)}/>
+       </section>
+       <hr />
+       <section>
+        <h1>{inter}</h1>
+        <button onClick={start}>start</button>
+        <button onClick={stop}>stop</button>
+        <button onClick={isRunning}>is running?</button>
+       </section>
+       <hr />
+       <section>
+        <button onClick={run}>run</button>
+        <button onClick={cancel}>cencel</button>
+        <button onClick={isScheduled}>is scheduled?</button>
+       </section>
+       <hr />
+      <section>
+        <h1>Title:{title}</h1>
       </section>
       <hr />
     </>
